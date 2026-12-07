@@ -11,14 +11,14 @@ export default function HomePage() {
   const INSTAGRAM_URL = "https://www.instagram.com/lazyy.tech?dmpr=YWZmbnhmM2Ryb2Vp&utm_source=qr";
 
   const liveDemos = [
-    { name: 'Aura Bakery', industry: 'Food & Beverage', path: '/demo/bakery', image: 'photo://artisan sourdough bread loaf crispy crust', tag: 'E-Commerce' },
-    { name: 'Vance & Co.', industry: 'Luxury Jewellery', path: '/demo/jewellery', image: 'photo://solitaire diamond ring platinum luxury', tag: 'High Jewelry' },
-    { name: 'Kinetic Motors', industry: 'Automotive', path: '/demo/automotive', image: 'photo://futuristic hypercar black alloy wheels studio', tag: '3D Configurator' },
-    { name: 'Nectaria Botanicals', industry: 'Skincare', path: '/demo/skincare', image: 'photo://skincare bottle glass droplet luxury serum', tag: 'Clinical' },
-    { name: 'Kravt Studio', industry: 'Interior & Furniture', path: '/demo/furniture', image: 'photo://modern boucle sofa minimalist living room', tag: 'Minimalist' },
-    { name: 'Maison Noir', industry: 'Fashion', path: '/demo/fashion', image: 'photo://fashion model luxury trench coat black editorial', tag: 'Haute Couture' },
-    { name: 'Synapse AI', industry: 'Technology & SaaS', path: '/demo/saas', image: 'photo://abstract futuristic AI code matrix digital network', tag: 'AI Cloud' },
-    { name: 'Aether Estates', industry: 'Real Estate', path: '/demo/real-estate', image: 'photo://luxury modern glass penthouse pool ocean view architecture', tag: 'Architectural' },
+    { name: 'Aura Bakery', industry: 'Food & Beverage', path: '/demo/bakery', image: 'https://img.b2bpic.net/free-photo/top-view-delicious-brad-knife_23-2148365449.jpg', tag: 'E-Commerce' },
+    { name: 'Vance & Co.', industry: 'Luxury Jewellery', path: '/demo/jewellery', image: 'https://img.b2bpic.net/free-photo/fresh-wildlife-insecta-summer-bug_1232-3548.jpg', tag: 'High Jewelry' },
+    { name: 'Kinetic Motors', industry: 'Automotive', path: '/demo/automotive', image: 'https://img.b2bpic.net/free-photo/modern-car-driving-city_23-2151674245.jpg', tag: '3D Configurator' },
+    { name: 'Nectaria Botanicals', industry: 'Skincare', path: '/demo/skincare', image: 'https://img.b2bpic.net/free-photo/natural-products-arrangement_23-2148899415.jpg', tag: 'Clinical' },
+    { name: 'Kravt Studio', industry: 'Interior & Furniture', path: '/demo/furniture', image: 'https://img.b2bpic.net/free-photo/couch-with-cushions_1203-449.jpg', tag: 'Minimalist' },
+    { name: 'Maison Noir', industry: 'Fashion', path: '/demo/fashion', image: 'https://img.b2bpic.net/free-photo/portrait-bossy-woman-with-attitude-posing-white_158595-5522.jpg', tag: 'Haute Couture' },
+    { name: 'Synapse AI', industry: 'Technology & SaaS', path: '/demo/saas', image: 'https://img.b2bpic.net/free-photo/3d-render-modern-technology-background-with-flowing-particles_1048-12683.jpg', tag: 'AI Cloud' },
+    { name: 'Aether Estates', industry: 'Real Estate', path: '/demo/real-estate', image: 'https://img.b2bpic.net/free-photo/3d-rendering-wooden-house_23-2151264452.jpg', tag: 'Architectural' },
   ];
 
   const coreServices = [
