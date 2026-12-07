@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useShop } from '@/context/useShop';
+import { useDemoTheme } from '@/context/useDemoTheme';
 import type { ProductItem } from '@/context/ShopContext';
-import { ShoppingBag, Heart, Sparkles, Filter, ArrowLeft } from 'lucide-react';
+import { ShoppingBag, Heart, Sparkles, Filter, ArrowLeft, Activity } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const BAKERY_PRODUCTS: ProductItem[] = [
@@ -75,6 +76,7 @@ const BAKERY_PRODUCTS: ProductItem[] = [
 
 export default function BakeryDemoPage() {
   const { addToCart, toggleWishlist, isInWishlist, openProductQuickView } = useShop();
+  const { activeTheme } = useDemoTheme();
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
 
   const categories = ['All', 'Bread', 'Pastries', 'Cakes'];
@@ -84,24 +86,31 @@ export default function BakeryDemoPage() {
     : BAKERY_PRODUCTS.filter(p => p.category === selectedCategory);
 
   return (
-    <div className="min-h-screen bg-[#08090A] text-[#F5F5F7] pb-24">
+    <div className="min-h-screen bg-background text-foreground pb-24 transition-colors duration-500">
       {/* Banner & Breadcrumb */}
-      <div className="bg-[#111316] border-b border-[#22262B] py-8">
+      <div className="bg-card border-b border-border py-8 backdrop-blur-md">
         <div className="w-[var(--container)] mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <Link to="/portfolio" className="inline-flex items-center gap-1.5 text-xs font-mono text-[#ACFFAC] hover:underline mb-2">
+            <Link to="/portfolio" className="inline-flex items-center gap-1.5 text-xs font-mono text-primary hover:underline mb-2">
               <ArrowLeft className="w-3.5 h-3.5" /> Back to LAXY Portfolio
             </Link>
-            <h1 className="text-2xl sm:text-4xl font-heading uppercase font-bold text-white tracking-wider">
-              AURA ARTISANAL BAKERY
+            <h1 className="text-2xl sm:text-4xl font-heading uppercase font-bold text-foreground tracking-wider flex items-center gap-3">
+              <span>{activeTheme.icon}</span> AURA ARTISANAL BAKERY
             </h1>
-            <p className="text-xs font-mono text-gray-400 mt-1">
+            <p className="text-xs font-mono text-muted-foreground mt-1">
               LAXY TECH E-Commerce Concept #01 • Functional Food & Beverage Demo
             </p>
           </div>
 
-          <div className="flex items-center gap-2 px-3 py-1.5 bg-[#08090A] border border-[#ACFFAC]/30 text-xs font-mono text-[#ACFFAC]">
-            <Sparkles className="w-3.5 h-3.5" /> Interactive Demo Active
+          <div className="flex flex-col items-end gap-1.5">
+            <div className="flex items-center gap-2 px-3 py-1.5 bg-background border border-primary/40 text-xs font-mono text-primary rounded-[var(--radius-button)] shadow-sm">
+              <Sparkles className="w-3.5 h-3.5 animate-spin" />
+              <span className="font-bold">Interactive Demo Active</span>
+            </div>
+            <div className="flex items-center gap-1.5 text-[11px] font-mono text-muted-foreground">
+              <Activity className="w-3 h-3 text-primary" />
+              <span>{activeTheme.animationStyle}</span>
+            </div>
           </div>
         </div>
       </div>
@@ -109,19 +118,19 @@ export default function BakeryDemoPage() {
       {/* Main Content */}
       <div className="w-[var(--container)] mx-auto pt-10 space-y-8">
         {/* Category Filters */}
-        <div className="flex items-center justify-between border-b border-[#22262B] pb-4 flex-wrap gap-4">
+        <div className="flex items-center justify-between border-b border-border pb-4 flex-wrap gap-4">
           <div className="flex items-center gap-2">
-            <Filter className="w-4 h-4 text-gray-400" />
-            <span className="text-xs font-mono text-gray-400 uppercase">Categories:</span>
+            <Filter className="w-4 h-4 text-muted-foreground" />
+            <span className="text-xs font-mono text-muted-foreground uppercase">Categories:</span>
             <div className="flex gap-2">
               {categories.map((cat) => (
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-3 py-1.5 text-xs font-mono uppercase transition-colors ${
+                  className={`px-3.5 py-1.5 text-xs font-mono uppercase transition-colors rounded-[var(--radius-button)] ${
                     selectedCategory === cat
-                      ? 'bg-[#ACFFAC] text-[#08090A] font-bold'
-                      : 'bg-[#111316] text-gray-300 border border-[#22262B] hover:border-gray-500'
+                      ? 'bg-primary text-primary-foreground font-bold shadow-sm'
+                      : 'bg-card text-muted-foreground border border-border hover:border-primary/50'
                   }`}
                 >
                   {cat}
@@ -129,7 +138,7 @@ export default function BakeryDemoPage() {
               ))}
             </div>
           </div>
-          <span className="text-xs font-mono text-gray-400">{filteredProducts.length} Items Available</span>
+          <span className="text-xs font-mono text-muted-foreground">{filteredProducts.length} Gourmet Items Available</span>
         </div>
 
         {/* Product Grid */}
@@ -137,9 +146,9 @@ export default function BakeryDemoPage() {
           {filteredProducts.map((product) => (
             <div
               key={product.id}
-              className="bg-[#111316] border border-[#22262B] group hover:border-[#ACFFAC]/50 transition-all flex flex-col justify-between"
+              className="bg-card border border-border group hover:border-primary/60 transition-all flex flex-col justify-between rounded-[var(--radius-card)] p-5 space-y-4 shadow-sm"
             >
-              <div className="relative aspect-4/3 overflow-hidden bg-[#16181B]">
+              <div className="relative aspect-4/3 overflow-hidden bg-background/50 rounded-[var(--radius-image)] border border-border">
                 <img
                   src={product.image}
                   alt={product.name}
@@ -147,35 +156,35 @@ export default function BakeryDemoPage() {
                 />
                 <button
                   onClick={() => toggleWishlist(product)}
-                  className="absolute top-3 right-3 p-2 bg-[#08090A]/80 border border-[#22262B] text-white hover:text-red-400"
+                  className="absolute top-3 right-3 p-2 bg-background/80 border border-border text-foreground hover:text-red-400 rounded-full transition-colors"
                   aria-label="Wishlist"
                 >
                   <Heart className={`w-4 h-4 ${isInWishlist(product.id) ? 'fill-red-400 text-red-400' : ''}`} />
                 </button>
-                <span className="absolute bottom-3 left-3 px-2 py-1 bg-[#08090A]/90 text-[#ACFFAC] text-[10px] font-mono uppercase tracking-widest border border-[#ACFFAC]/20">
+                <span className="absolute bottom-3 left-3 px-2 py-1 bg-background/90 text-primary text-[10px] font-mono uppercase tracking-widest border border-primary/30 rounded-md">
                   {product.category}
                 </span>
               </div>
 
-              <div className="p-5 space-y-3 flex-1 flex flex-col justify-between">
+              <div className="space-y-3 flex-1 flex flex-col justify-between">
                 <div>
                   <div className="flex justify-between items-start gap-2">
-                    <h3 className="font-heading text-base text-white group-hover:text-[#ACFFAC] transition-colors">{product.name}</h3>
-                    <span className="font-mono text-sm text-[#ACFFAC] font-bold">${product.price}</span>
+                    <h3 className="font-heading text-base text-foreground group-hover:text-primary transition-colors">{product.name}</h3>
+                    <span className="font-mono text-sm text-primary font-bold">${product.price}</span>
                   </div>
-                  <p className="text-xs text-gray-400 mt-2 line-clamp-2">{product.description}</p>
+                  <p className="text-xs text-muted-foreground mt-2 leading-relaxed line-clamp-2">{product.description}</p>
                 </div>
 
-                <div className="pt-3 border-t border-[#22262B] flex items-center justify-between gap-2">
+                <div className="pt-3 border-t border-border flex items-center justify-between gap-2">
                   <button
                     onClick={() => openProductQuickView(product)}
-                    className="text-xs font-mono text-gray-400 hover:text-white underline"
+                    className="text-xs font-mono text-muted-foreground hover:text-foreground underline"
                   >
                     Quick View
                   </button>
                   <button
                     onClick={() => addToCart(product)}
-                    className="px-4 py-2 bg-[#ACFFAC] text-[#08090A] text-xs font-mono font-bold uppercase tracking-wider hover:bg-[#99f899] transition-all flex items-center gap-1.5"
+                    className="px-4 py-2 bg-primary text-primary-foreground text-xs font-mono font-bold uppercase tracking-wider rounded-[var(--radius-button)] hover:opacity-90 transition-all flex items-center gap-1.5 shadow-sm"
                   >
                     <ShoppingBag className="w-3.5 h-3.5" /> Add to Cart
                   </button>

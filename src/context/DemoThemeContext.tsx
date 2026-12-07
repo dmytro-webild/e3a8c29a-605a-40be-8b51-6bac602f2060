@@ -3,8 +3,19 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { INDUSTRY_THEMES, type ThemeConfig } from './DemoThemeTypes';
 import { DemoThemeContext } from './DemoThemeContextObject';
 
+function getInitialThemeId(): string {
+  if (typeof window !== 'undefined') {
+    const path = window.location.pathname;
+    if (path.startsWith('/demo/')) {
+      const demoKey = path.replace('/demo/', '');
+      if (INDUSTRY_THEMES[demoKey]) return demoKey;
+    }
+  }
+  return 'default';
+}
+
 export function DemoThemeProvider({ children }: { children: ReactNode }) {
-  const [activeThemeId, setActiveThemeId] = useState<string>('default');
+  const [activeThemeId, setActiveThemeId] = useState<string>(getInitialThemeId);
   const [isTransitioning, setIsTransitioning] = useState<boolean>(false);
   const [targetTheme, setTargetTheme] = useState<ThemeConfig | null>(null);
 
@@ -13,8 +24,8 @@ export function DemoThemeProvider({ children }: { children: ReactNode }) {
 
   const activeTheme = INDUSTRY_THEMES[activeThemeId] || INDUSTRY_THEMES.default;
 
-  // Apply theme CSS variables to :root
-  const applyThemeVariables = (theme: ThemeConfig) => {
+  // Apply theme CSS variables to :root and body
+  const applyThemeVariables = useCallback((theme: ThemeConfig) => {
     if (typeof document === 'undefined') return;
     const root = document.documentElement;
     root.style.setProperty('--background', theme.colors.background);
@@ -27,7 +38,13 @@ export function DemoThemeProvider({ children }: { children: ReactNode }) {
     root.style.setProperty('--strand-tint', theme.colors.primary);
     root.style.setProperty('--ring', theme.colors.ring);
     root.style.setProperty('--glow-color', theme.colors.glow);
-  };
+    document.body.style.backgroundColor = theme.colors.background;
+  }, []);
+
+  // Sync theme variables on initial mount or activeThemeId change
+  useEffect(() => {
+    applyThemeVariables(activeTheme);
+  }, [activeTheme, applyThemeVariables]);
 
   const switchTheme = useCallback(
     (themeId: string, navigatePath?: string) => {
@@ -52,12 +69,12 @@ export function DemoThemeProvider({ children }: { children: ReactNode }) {
       setTimeout(() => {
         setIsTransitioning(false);
         setTargetTheme(null);
-      }, 900);
+      }, 950);
     },
-    [activeThemeId, navigate]
+    [activeThemeId, applyThemeVariables, navigate]
   );
 
-  // Sync theme when user navigates directly to a /demo/* page
+  // Sync theme when user navigates to a /demo/* page directly or via router
   useEffect(() => {
     const path = location.pathname;
     if (path.startsWith('/demo/')) {
