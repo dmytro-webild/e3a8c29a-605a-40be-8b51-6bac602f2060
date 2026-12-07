@@ -12,7 +12,7 @@ type NavbarHairlineRingProps = {
 
 const EASE = [0.19, 1, 0.22, 1] as const;
 
-const NavbarHairlineRing = ({ brand = "FS 60P", logoSrc, button = { text: "Reserve", href: "#contact" } }: NavbarHairlineRingProps) => {
+const NavbarHairlineRing = ({ brand = "LAZY TECH", logoSrc, button }: NavbarHairlineRingProps) => {
   const reduce = useReducedMotion();
 
   return (
@@ -24,7 +24,7 @@ const NavbarHairlineRing = ({ brand = "FS 60P", logoSrc, button = { text: "Reser
       className="fixed inset-x-0 top-0 z-50 text-white mix-blend-difference"
     >
       <div className="mx-auto flex h-[4.5rem] w-[var(--container)] items-center justify-between gap-[clamp(1rem,2vw,2rem)] lg:h-[5.5rem]">
-        <a href="#" className="flex min-w-0 shrink items-center">
+        <a href="/" className="flex min-w-0 shrink items-center">
           {logoSrc ? (
             <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="h-[1.25rem] w-auto max-w-[8rem] object-contain" />
           ) : (

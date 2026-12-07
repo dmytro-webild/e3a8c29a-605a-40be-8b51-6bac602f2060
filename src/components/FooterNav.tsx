@@ -14,11 +14,8 @@ export const FooterNav: React.FC = () => {
           {/* Brand Col */}
           <div className="space-y-4 md:col-span-1">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-[#ACFFAC] text-[#08090A] flex items-center justify-center font-bold font-mono text-sm">
-                LX
-              </div>
               <span className="font-heading text-lg font-bold tracking-widest text-white uppercase">
-                LAXY TECH
+                LAZY TECH
               </span>
             </div>
             <p className="text-xs font-mono text-[#ACFFAC] uppercase tracking-wider">
@@ -80,7 +77,7 @@ export const FooterNav: React.FC = () => {
 
         {/* Bottom Section */}
         <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono text-gray-500 pt-2">
-          <p>© {new Date().getFullYear()} LAXY TECH. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} LAZY TECH. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <span className="flex items-center gap-1.5 text-gray-400">
               <span className="w-2 h-2 rounded-full bg-[#ACFFAC] animate-pulse" />
