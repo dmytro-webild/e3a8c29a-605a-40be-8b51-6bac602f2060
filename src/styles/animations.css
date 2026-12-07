@@ -124,6 +124,38 @@
   }
 }
 
+/* Dynamic Theme Industry Animations */
+@keyframes floatUp {
+  0% { transform: translateY(110vh) scale(0.6) rotate(0deg); opacity: 0; }
+  30% { opacity: 0.8; }
+  70% { opacity: 0.8; }
+  100% { transform: translateY(-20vh) scale(1.2) rotate(360deg); opacity: 0; }
+}
+
+@keyframes speedStreak {
+  0% { transform: translateX(-100%) translateY(-30%); opacity: 0; }
+  40% { opacity: 0.9; }
+  80% { opacity: 0.9; }
+  100% { transform: translateX(250%) translateY(30%); opacity: 0; }
+}
+
+@keyframes matrixRain {
+  0% { transform: translateY(-50vh); opacity: 0; }
+  20% { opacity: 0.8; }
+  80% { opacity: 0.8; }
+  100% { transform: translateY(120vh); opacity: 0; }
+}
+
+@keyframes spotlightSweep {
+  0%, 100% { transform: rotate(-25deg) scale(0.9); opacity: 0.25; }
+  50% { transform: rotate(25deg) scale(1.15); opacity: 0.65; }
+}
+
+@keyframes shimmerPulse {
+  0%, 100% { opacity: 0.2; transform: scale(0.95); }
+  50% { opacity: 0.85; transform: scale(1.05); }
+}
+
 .animate-pulsate {
   animation: pulsate 1.5s infinite;
 }
@@ -146,6 +178,26 @@
 
 .animate-marquee-vertical-reverse {
   animation: marquee-vertical-reverse 40s linear infinite;
+}
+
+.animate-float-up {
+  animation: floatUp 10s ease-in-out infinite;
+}
+
+.animate-speed-streak {
+  animation: speedStreak 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-matrix-rain {
+  animation: matrixRain 7s linear infinite;
+}
+
+.animate-spotlight-sweep {
+  animation: spotlightSweep 8s ease-in-out infinite;
+}
+
+.animate-shimmer-pulse {
+  animation: shimmerPulse 3s ease-in-out infinite;
 }
 
 @layer components {

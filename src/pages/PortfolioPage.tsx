@@ -23,7 +23,7 @@ const CONCEPTS_LIST: Concept[] = [
   { id: 'c-7', name: 'Synapse AI Platform', category: 'Technology', image: 'photo://abstract futuristic AI code matrix digital network', description: 'Next-gen cloud AI developer interface and API key generator.', demoRoute: '/demo/saas', isLiveDemo: true },
   { id: 'c-8', name: 'Aether Real Estate', category: 'Real Estate', image: 'photo://luxury modern glass penthouse pool ocean view architecture', description: 'Ultra-luxury penthouse and coastal villa architectural 3D blueprint.', demoRoute: '/demo/real-estate', isLiveDemo: true },
 
-  // Additional 32+ Unique Concepts
+  // Additional 34 Unique Concepts
   { id: 'c-9', name: 'Umami Omakase Tokyo', category: 'Food', image: 'photo://japanese omakase sushi chef plating salmon', description: 'Minimalist Tokyo Michelin-star sushi reservation & tea pairing.' },
   { id: 'c-10', name: 'Solstice Espresso Lab', category: 'Food', image: 'photo://specialty coffee beans pour over glass barista', description: 'Specialty coffee roastery subscription and roast level selector.' },
   { id: 'c-11', name: 'Truffle & Barrel Bistro', category: 'Food', image: 'photo://gourmet truffle pasta dish dark moody bistro', description: 'Fine dining dark aesthetic wine cellar booking platform.' },
@@ -33,7 +33,7 @@ const CONCEPTS_LIST: Concept[] = [
   { id: 'c-15', name: 'Monochrome Denim Studio', category: 'Fashion', image: 'photo://denim jacket raw indigo fashion studio', description: 'Raw Japanese selvedge denim customization experience.' },
   { id: 'c-16', name: 'Minimalist Sneaker Vault', category: 'Fashion', image: 'photo://white leather luxury sneakers minimalist background', description: 'Limited drop sneaker release platform with queue counter.' },
   { id: 'c-17', name: 'Chronos Horological Vault', category: 'Luxury', image: 'photo://gold mechanical watch movement gears macro', description: 'Rare vintage Swiss horology auction and verification portal.' },
-  { id: 'c-[#18]', name: 'Aethelgard Private Jet', category: 'Luxury', image: 'photo://private jet interior luxury leather seats cabin', description: 'Ultra-long-range private aviation charter booking app.' },
+  { id: 'c-18', name: 'Aethelgard Private Jet', category: 'Luxury', image: 'photo://private jet interior luxury leather seats cabin', description: 'Ultra-long-range private aviation charter booking app.' },
   { id: 'c-19', name: 'Obsidian Superyacht Charter', category: 'Luxury', image: 'photo://luxury superyacht deck Mediterranean turquoise water', description: '80m megayacht charter and Mediterranean itinerary planner.' },
   { id: 'c-20', name: 'Titanium Audio Heritage', category: 'Luxury', image: 'photo://high end audiophile headphone wood aluminum', description: 'Handcrafted audiophile headphones and analog tube ampers.' },
   { id: 'c-21', name: 'Vanguard Global Capital', category: 'Business', image: 'photo://modern glass skyscraper architecture reflection sunset', description: 'Venture capital fund showcase & portfolio tracking dashboard.' },
@@ -71,43 +71,43 @@ export default function PortfolioPage() {
     : CONCEPTS_LIST.filter(c => c.category === activeCategory);
 
   return (
-    <div className="min-h-screen bg-[#08090A] text-[#F5F5F7] space-y-16 pb-24">
+    <div className="min-h-screen bg-background text-foreground space-y-16 pb-24 transition-colors duration-500">
       {/* Header */}
-      <div className="bg-[#111316] border-b border-[#22262B] py-16">
+      <div className="bg-card border-b border-border py-16 backdrop-blur-md">
         <div className="w-[var(--container)] mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#08090A] border border-[#ACFFAC]/30 text-xs font-mono text-[#ACFFAC]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-background border border-primary/40 text-xs font-mono text-primary rounded-[var(--radius-button)] shadow-sm">
             <Sparkles className="w-3.5 h-3.5" /> Concept Showcase
           </div>
-          <h1 className="text-3xl sm:text-6xl font-heading font-bold uppercase text-white tracking-wider">
-            40+ WEBSITE <span className="text-[#ACFFAC]">CONCEPTS.</span>
+          <h1 className="text-3xl sm:text-6xl font-heading font-bold uppercase text-foreground tracking-wider">
+            40+ WEBSITE <span className="text-primary">CONCEPTS.</span>
           </h1>
-          <p className="text-sm font-mono text-gray-400 max-w-2xl leading-relaxed">
-            Explore our catalog across 9 industries. Includes 8 live functional demo websites with working e-commerce cart, wishlist, filters, and checkout.
+          <p className="text-sm font-mono text-muted-foreground max-w-2xl leading-relaxed">
+            Explore our catalog across 9 industries. Includes 8 live functional demo websites. Clicking any demo triggers a global dynamic transition to its brand colors, backdrop particles, and animation style.
           </p>
         </div>
       </div>
 
       <div className="w-[var(--container)] mx-auto space-y-8">
         {/* Filter bar */}
-        <div className="flex items-center justify-between border-b border-[#22262B] pb-4 flex-wrap gap-4">
+        <div className="flex items-center justify-between border-b border-border pb-4 flex-wrap gap-4">
           <div className="flex items-center gap-2 flex-wrap">
-            <Filter className="w-4 h-4 text-gray-400" />
-            <span className="text-xs font-mono text-gray-400 uppercase">Industry:</span>
+            <Filter className="w-4 h-4 text-muted-foreground" />
+            <span className="text-xs font-mono text-muted-foreground uppercase">Industry:</span>
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-3 py-1.5 text-xs font-mono uppercase transition-colors ${
+                className={`px-3.5 py-1.5 text-xs font-mono uppercase transition-colors rounded-[var(--radius-button)] ${
                   activeCategory === cat
-                    ? 'bg-[#ACFFAC] text-[#08090A] font-bold'
-                    : 'bg-[#111316] text-gray-300 border border-[#22262B] hover:border-gray-500'
+                    ? 'bg-primary text-primary-foreground font-bold shadow-sm'
+                    : 'bg-card text-muted-foreground border border-border hover:border-primary/50'
                 }`}
               >
                 {cat}
               </button>
             ))}
           </div>
-          <span className="text-xs font-mono text-gray-400">{filteredConcepts.length} Concepts</span>
+          <span className="text-xs font-mono text-muted-foreground">{filteredConcepts.length} Concepts</span>
         </div>
 
         {/* Grid */}
@@ -115,45 +115,45 @@ export default function PortfolioPage() {
           {filteredConcepts.map((concept) => (
             <div
               key={concept.id}
-              className={`bg-[#111316] border transition-all group flex flex-col justify-between ${
-                concept.isLiveDemo ? 'border-[#ACFFAC]/50 shadow-md shadow-[#ACFFAC]/5' : 'border-[#22262B] hover:border-gray-500'
+              className={`bg-card border transition-all group flex flex-col justify-between rounded-[var(--radius-card)] p-4 space-y-4 shadow-sm ${
+                concept.isLiveDemo ? 'border-primary/60 shadow-md shadow-primary/5' : 'border-border hover:border-primary/40'
               }`}
             >
-              <div className="relative aspect-4/3 overflow-hidden bg-[#16181B] border-b border-[#22262B]">
+              <div className="relative aspect-4/3 overflow-hidden bg-background/50 rounded-[var(--radius-image)] border border-border">
                 <img
                   src={concept.image}
                   alt={concept.name}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <span className="absolute top-2.5 left-2.5 px-2 py-0.5 bg-[#08090A]/90 text-[#ACFFAC] text-[10px] font-mono uppercase tracking-widest border border-[#ACFFAC]/20">
+                <span className="absolute top-2.5 left-2.5 px-2 py-0.5 bg-background/90 text-primary text-[10px] font-mono uppercase tracking-widest border border-primary/30 rounded-md">
                   {concept.category}
                 </span>
 
                 {concept.isLiveDemo && (
-                  <span className="absolute bottom-2.5 right-2.5 px-2 py-0.5 bg-[#ACFFAC] text-[#08090A] text-[10px] font-mono font-bold uppercase tracking-widest flex items-center gap-1">
+                  <span className="absolute bottom-2.5 right-2.5 px-2 py-0.5 bg-primary text-primary-foreground text-[10px] font-mono font-bold uppercase tracking-widest rounded-full flex items-center gap-1 shadow-sm">
                     <Play className="w-2.5 h-2.5 fill-current" /> Live Demo
                   </span>
                 )}
               </div>
 
-              <div className="p-4 space-y-3 flex-1 flex flex-col justify-between">
+              <div className="space-y-3 flex-1 flex flex-col justify-between">
                 <div>
-                  <h3 className="font-heading text-sm text-white group-hover:text-[#ACFFAC] transition-colors">{concept.name}</h3>
-                  <p className="text-xs text-gray-400 mt-1 line-clamp-2">{concept.description}</p>
+                  <h3 className="font-heading text-sm text-foreground group-hover:text-primary transition-colors font-medium">{concept.name}</h3>
+                  <p className="text-xs text-muted-foreground mt-1 line-clamp-2 leading-relaxed">{concept.description}</p>
                 </div>
 
-                <div className="pt-3 border-t border-[#22262B] flex items-center justify-between">
+                <div className="pt-3 border-t border-border flex items-center justify-between">
                   {concept.isLiveDemo && concept.demoRoute ? (
                     <DemoThemeLink
                       to={concept.demoRoute}
-                      className="w-full py-2 bg-[#ACFFAC] text-[#08090A] text-xs font-mono font-bold uppercase tracking-wider hover:bg-[#99f899] transition-all text-center flex items-center justify-center gap-1"
+                      className="w-full py-2 bg-primary text-primary-foreground text-xs font-mono font-bold uppercase tracking-wider hover:opacity-90 transition-all text-center flex items-center justify-center gap-1 rounded-[var(--radius-button)] shadow-sm"
                     >
                       Launch Live Demo <ArrowUpRight className="w-3.5 h-3.5" />
                     </DemoThemeLink>
                   ) : (
                     <button
                       onClick={() => setSelectedConcept(concept)}
-                      className="w-full py-2 bg-[#16181B] border border-[#22262B] text-gray-300 text-xs font-mono uppercase tracking-wider hover:text-white hover:border-[#ACFFAC]/40 transition-all flex items-center justify-center gap-1"
+                      className="w-full py-2 bg-background border border-border text-muted-foreground text-xs font-mono uppercase tracking-wider hover:text-foreground hover:border-primary/50 transition-all flex items-center justify-center gap-1 rounded-[var(--radius-button)]"
                     >
                       Inspect Concept <Eye className="w-3.5 h-3.5" />
                     </button>
@@ -169,17 +169,17 @@ export default function PortfolioPage() {
       {selectedConcept && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
           <div className="fixed inset-0 bg-black/85 backdrop-blur-md" onClick={() => setSelectedConcept(null)} />
-          <div className="relative z-10 w-full max-w-lg bg-[#08090A] border border-[#22262B] p-6 space-y-4 text-white">
-            <div className="relative aspect-video overflow-hidden bg-[#111316] border border-[#22262B]">
+          <div className="relative z-10 w-full max-w-lg bg-card border border-border p-6 space-y-4 text-foreground rounded-[var(--radius-card)] shadow-2xl">
+            <div className="relative aspect-video overflow-hidden bg-background/50 border border-border rounded-[var(--radius-image)]">
               <img src={selectedConcept.image} alt={selectedConcept.name} className="w-full h-full object-cover" />
             </div>
-            <span className="text-[10px] font-mono text-[#ACFFAC] uppercase">{selectedConcept.category} Industry</span>
-            <h3 className="font-heading text-xl uppercase">{selectedConcept.name}</h3>
-            <p className="text-xs text-gray-400 font-mono leading-relaxed">{selectedConcept.description}</p>
-            <p className="text-[11px] text-[#ACFFAC] font-mono">Fictional sample concept created for LAXY TECH portfolio library.</p>
+            <span className="text-[10px] font-mono text-primary uppercase font-bold">{selectedConcept.category} Industry</span>
+            <h3 className="font-heading text-xl uppercase font-bold text-foreground">{selectedConcept.name}</h3>
+            <p className="text-xs text-muted-foreground font-mono leading-relaxed">{selectedConcept.description}</p>
+            <p className="text-[11px] text-primary font-mono">Fictional sample concept created for LAXY TECH portfolio library.</p>
             <button
               onClick={() => setSelectedConcept(null)}
-              className="w-full py-2.5 bg-[#ACFFAC] text-[#08090A] text-xs font-mono font-bold uppercase tracking-widest hover:bg-[#99f899]"
+              className="w-full py-2.5 bg-primary text-primary-foreground text-xs font-mono font-bold uppercase tracking-widest hover:opacity-90 rounded-[var(--radius-button)] transition-all"
             >
               Close Inspector
             </button>

@@ -5,6 +5,7 @@ export interface ThemeConfig {
   tagline: string;
   icon: string;
   badgeTag: string;
+  animationStyle: string;
   colors: {
     background: string;
     card: string;
@@ -27,6 +28,7 @@ export const INDUSTRY_THEMES: Record<string, ThemeConfig> = {
     tagline: 'BUILD BEYOND ORDINARY',
     icon: '⚡',
     badgeTag: 'CYBER MINT',
+    animationStyle: 'Cyber Mint Drift & Tech Ribbon Glow',
     colors: {
       background: '#08090A',
       card: '#111316',
@@ -47,6 +49,7 @@ export const INDUSTRY_THEMES: Record<string, ThemeConfig> = {
     tagline: 'WARM HANDCRAFTED FERMENTATION',
     icon: '🥐',
     badgeTag: 'GOLDEN AMBER',
+    animationStyle: 'Warm Flour Grains & Floating Amber Embers',
     colors: {
       background: '#130e09',
       card: '#1c150e',
@@ -67,6 +70,7 @@ export const INDUSTRY_THEMES: Record<string, ThemeConfig> = {
     tagline: 'PLATINUM DIAMONDS & RARE TIMEPIECES',
     icon: '💎',
     badgeTag: 'DIAMOND PLATINUM',
+    animationStyle: 'Platinum Shimmer & Facet Diamond Sparkles',
     colors: {
       background: '#070a0e',
       card: '#0f141d',
@@ -87,6 +91,7 @@ export const INDUSTRY_THEMES: Record<string, ThemeConfig> = {
     tagline: 'ENGINEERED BEYOND LIMITS',
     icon: '🏎️',
     badgeTag: 'KINETIC ORANGE',
+    animationStyle: 'Kinetic Photon Light Streaks & Velocity Pulse',
     colors: {
       background: '#080706',
       card: '#160d09',
@@ -107,6 +112,7 @@ export const INDUSTRY_THEMES: Record<string, ThemeConfig> = {
     tagline: 'PURE BOTANICAL CLINICAL SCIENCE',
     icon: '🌿',
     badgeTag: 'BOTANICAL SAGE',
+    animationStyle: 'Botanical Mist Dew Drops & Serene Ripples',
     colors: {
       background: '#06120b',
       card: '#0c1b12',
@@ -127,6 +133,7 @@ export const INDUSTRY_THEMES: Record<string, ThemeConfig> = {
     tagline: 'ARCHITECTURAL MINIMALISM',
     icon: '🪑',
     badgeTag: 'NORDIC OAK',
+    animationStyle: 'Architectural Blueprint Structural Grid',
     colors: {
       background: '#0e0f12',
       card: '#17191e',
@@ -147,6 +154,7 @@ export const INDUSTRY_THEMES: Record<string, ThemeConfig> = {
     tagline: 'AVANT-GARDE LUXURY COUTURE',
     icon: '👗',
     badgeTag: 'NEON FUCHSIA',
+    animationStyle: 'Avant-Garde Runway Spotlight & Pulsing Aura',
     colors: {
       background: '#0c0710',
       card: '#160e1d',
@@ -167,6 +175,7 @@ export const INDUSTRY_THEMES: Record<string, ThemeConfig> = {
     tagline: 'QUANTUM DEVELOPER CLOUD',
     icon: '⚡',
     badgeTag: 'QUANTUM CYAN',
+    animationStyle: 'Quantum Digital Data Particle Matrix Rain',
     colors: {
       background: '#030a16',
       card: '#081326',
@@ -187,6 +196,7 @@ export const INDUSTRY_THEMES: Record<string, ThemeConfig> = {
     tagline: 'ULTRA-LUXURY COASTAL PENTHOUSES',
     icon: '🏛️',
     badgeTag: 'SAPPHIRE GOLD',
+    animationStyle: 'Perspective 3D Architectural Horizon Grid',
     colors: {
       background: '#050c18',
       card: '#0f1826',
