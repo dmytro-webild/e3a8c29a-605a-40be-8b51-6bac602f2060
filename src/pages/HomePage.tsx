@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { DemoThemeLink } from '@/components/DemoThemeLink';
 import { ChromeVisualCanvas } from '@/components/3d/ChromeVisualCanvas';
 import StrandField from '@/components/kit/StrandField';
 import TwoToneSweepTitle from '@/components/kit/TwoToneSweepTitle';
@@ -109,7 +110,7 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {liveDemos.map((demo) => (
-              <Link
+              <DemoThemeLink
                 key={demo.path}
                 to={demo.path}
                 className="kit-card group hover:border-primary/40 transition-all p-4 space-y-4 flex flex-col justify-between"
@@ -132,7 +133,7 @@ export default function HomePage() {
                     <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
                   </h3>
                 </div>
-              </Link>
+              </DemoThemeLink>
             ))}
           </div>
         </section>

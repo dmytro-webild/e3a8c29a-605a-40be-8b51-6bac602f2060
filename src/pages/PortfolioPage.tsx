@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { DemoThemeLink } from '@/components/DemoThemeLink';
 import { Sparkles, ArrowUpRight, Filter, Play, Eye } from 'lucide-react';
 
 interface Concept {
@@ -144,12 +144,12 @@ export default function PortfolioPage() {
 
                 <div className="pt-3 border-t border-[#22262B] flex items-center justify-between">
                   {concept.isLiveDemo && concept.demoRoute ? (
-                    <Link
+                    <DemoThemeLink
                       to={concept.demoRoute}
                       className="w-full py-2 bg-[#ACFFAC] text-[#08090A] text-xs font-mono font-bold uppercase tracking-wider hover:bg-[#99f899] transition-all text-center flex items-center justify-center gap-1"
                     >
                       Launch Live Demo <ArrowUpRight className="w-3.5 h-3.5" />
-                    </Link>
+                    </DemoThemeLink>
                   ) : (
                     <button
                       onClick={() => setSelectedConcept(concept)}
