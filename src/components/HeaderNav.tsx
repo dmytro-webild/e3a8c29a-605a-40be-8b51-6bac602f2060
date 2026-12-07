@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useShop } from '@/context/useShop';
+import { ThemeSelectorBar } from '@/components/ThemeSelectorBar';
 import { ShoppingBag, Heart, Menu, X, Instagram } from 'lucide-react';
 
 export const HeaderNav: React.FC = () => {
@@ -62,6 +63,8 @@ export const HeaderNav: React.FC = () => {
 
         {/* Actions */}
         <div className="flex items-center gap-2 sm:gap-3">
+          <ThemeSelectorBar />
+
           <button
             onClick={() => setIsWishlistOpen(true)}
             className="relative p-2.5 bg-[#111316] border border-[#22262B] text-gray-300 hover:text-white hover:border-[#ACFFAC]/40 transition-colors"

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { DemoThemeLink } from '@/components/DemoThemeLink';
 import { Instagram, ArrowUpRight } from 'lucide-react';
 
 export const FooterNav: React.FC = () => {
@@ -47,14 +48,14 @@ export const FooterNav: React.FC = () => {
           <div className="space-y-3">
             <h4 className="text-xs font-mono text-gray-400 uppercase tracking-widest">Live Functional Demos</h4>
             <ul className="grid grid-cols-2 gap-x-2 gap-y-2 text-xs font-mono">
-              <li><Link to="/demo/bakery" className="text-gray-300 hover:text-[#ACFFAC] transition-colors">Bakery Store</Link></li>
-              <li><Link to="/demo/jewellery" className="text-gray-300 hover:text-[#ACFFAC] transition-colors">Jewellery Atelier</Link></li>
-              <li><Link to="/demo/automotive" className="text-gray-300 hover:text-[#ACFFAC] transition-colors">Hypercar EV</Link></li>
-              <li><Link to="/demo/skincare" className="text-gray-300 hover:text-[#ACFFAC] transition-colors">Skincare Care</Link></li>
-              <li><Link to="/demo/furniture" className="text-gray-300 hover:text-[#ACFFAC] transition-colors">Furniture Studio</Link></li>
-              <li><Link to="/demo/fashion" className="text-gray-300 hover:text-[#ACFFAC] transition-colors">Haute Couture</Link></li>
-              <li><Link to="/demo/saas" className="text-gray-300 hover:text-[#ACFFAC] transition-colors">AI SaaS Platform</Link></li>
-              <li><Link to="/demo/real-estate" className="text-gray-300 hover:text-[#ACFFAC] transition-colors">Luxury Estates</Link></li>
+              <li><DemoThemeLink to="/demo/bakery" className="text-gray-300 hover:text-[#ACFFAC] transition-colors">Bakery Store</DemoThemeLink></li>
+              <li><DemoThemeLink to="/demo/jewellery" className="text-gray-300 hover:text-[#ACFFAC] transition-colors">Jewellery Atelier</DemoThemeLink></li>
+              <li><DemoThemeLink to="/demo/automotive" className="text-gray-300 hover:text-[#ACFFAC] transition-colors">Hypercar EV</DemoThemeLink></li>
+              <li><DemoThemeLink to="/demo/skincare" className="text-gray-300 hover:text-[#ACFFAC] transition-colors">Skincare Care</DemoThemeLink></li>
+              <li><DemoThemeLink to="/demo/furniture" className="text-gray-300 hover:text-[#ACFFAC] transition-colors">Furniture Studio</DemoThemeLink></li>
+              <li><DemoThemeLink to="/demo/fashion" className="text-gray-300 hover:text-[#ACFFAC] transition-colors">Haute Couture</DemoThemeLink></li>
+              <li><DemoThemeLink to="/demo/saas" className="text-gray-300 hover:text-[#ACFFAC] transition-colors">AI SaaS Platform</DemoThemeLink></li>
+              <li><DemoThemeLink to="/demo/real-estate" className="text-gray-300 hover:text-[#ACFFAC] transition-colors">Luxury Estates</DemoThemeLink></li>
             </ul>
           </div>
 
